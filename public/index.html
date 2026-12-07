@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>میز فرمان هیدیفای</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171a1e'/%3E%3Cpath d='M9 8v16M23 8v16M9 16h14' stroke='%23d9a441' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Boot -->
+  <section id="boot" class="screen boot">
+    <div class="boot-mark">H</div>
+  </section>
+
+  <!-- Login -->
+  <section id="login" class="screen login" hidden>
+    <div class="login-art" aria-hidden="true">
+      <svg viewBox="0 0 400 400" class="rings">
+        <circle cx="200" cy="200" r="60" />
+        <circle cx="200" cy="200" r="110" />
+        <circle cx="200" cy="200" r="160" />
+        <circle cx="200" cy="200" r="198" />
+        <line x1="200" y1="0" x2="200" y2="400" />
+        <line x1="0" y1="200" x2="400" y2="200" />
+      </svg>
+      <div class="sweep"></div>
+    </div>
+    <div class="login-panel">
+      <p class="eyebrow">پنل مدیریت شخصی</p>
+      <h1 class="display">میز فرمان<br /><span>هیدیفای</span></h1>
+      <p class="lede">کاربران سرورتان را بسازید، تمدید کنید و مصرفشان را ببینید؛ بدون باز کردن لینک ادمین پنل.</p>
+      <form id="login-form" class="login-form" autocomplete="on">
+        <label for="password">رمز ورود داشبورد</label>
+        <div class="input-row">
+          <input id="password" name="password" type="password" autocomplete="current-password" required dir="ltr" />
+          <button type="submit" class="btn btn-primary">ورود</button>
+        </div>
+        <p id="login-error" class="form-error" role="alert"></p>
+      </form>
+      <div id="setup-notice" class="setup-notice" hidden></div>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section id="app" class="screen app" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">H</span>
+        <div>
+          <strong>میز فرمان هیدیفای</strong>
+          <small id="panel-host" dir="ltr"></small>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="admin-chip" class="chip" hidden></span>
+        <button id="refresh-btn" class="btn btn-ghost" type="button" title="بارگذاری دوباره">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" /></svg>
+          <span>تازه‌سازی</span>
+        </button>
+        <button id="logout-btn" class="btn btn-ghost" type="button">خروج</button>
+      </div>
+    </header>
+
+    <div id="demo-banner" class="banner banner-demo" hidden></div>
+    <div id="panel-error" class="banner banner-error" hidden></div>
+
+    <section class="vitals" aria-label="وضعیت سرور">
+      <div class="vitals-head">
+        <h2 class="section-title">وضعیت سرور</h2>
+        <span id="vitals-stamp" class="stamp"></span>
+      </div>
+      <div class="vitals-grid" id="vitals">
+        <div class="vital skeleton"></div><div class="vital skeleton"></div><div class="vital skeleton"></div>
+        <div class="vital skeleton"></div><div class="vital skeleton"></div><div class="vital skeleton"></div>
+      </div>
+      <div class="traffic" id="traffic"></div>
+    </section>
+
+    <section class="users" aria-label="کاربران">
+      <div class="users-head">
+        <div>
+          <h2 class="section-title">کاربران <span id="user-count" class="count"></span></h2>
+        </div>
+        <div class="users-tools">
+          <div class="search">
+            <svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input id="search" type="search" placeholder="جستجوی نام، یادداشت یا UUID" />
+          </div>
+          <div class="filters" role="tablist" aria-label="فیلتر">
+            <button class="filter is-on" data-filter="all" type="button">همه</button>
+            <button class="filter" data-filter="active" type="button">فعال</button>
+            <button class="filter" data-filter="online" type="button">آنلاین</button>
+            <button class="filter" data-filter="expired" type="button">تمام‌شده</button>
+            <button class="filter" data-filter="disabled" type="button">غیرفعال</button>
+          </div>
+          <button id="new-user-btn" class="btn btn-primary" type="button">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M12 5v14M5 12h14" /></svg>
+            کاربر جدید
+          </button>
+        </div>
+      </div>
+      <div id="user-list" class="user-list"></div>
+    </section>
+
+    <footer class="foot">داده‌ها مستقیم از پنل هیدیفای شما خوانده می‌شوند و جایی ذخیره نمی‌شوند.</footer>
+  </section>
+
+  <!-- User editor -->
+  <dialog id="user-dialog" class="dialog">
+    <form id="user-form" method="dialog" novalidate>
+      <header class="dialog-head">
+        <h3 id="dialog-title">کاربر جدید</h3>
+        <button type="button" class="icon-btn" data-close aria-label="بستن">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </header>
+      <div class="dialog-body">
+        <label class="field span-2">
+          <span>نام</span>
+          <input name="name" required maxlength="128" />
+        </label>
+        <label class="field">
+          <span>حجم (گیگابایت)</span>
+          <input name="usage_limit_GB" type="number" min="0" step="0.1" inputmode="decimal" dir="ltr" required />
+        </label>
+        <label class="field">
+          <span>مدت (روز)</span>
+          <input name="package_days" type="number" min="0" step="1" inputmode="numeric" dir="ltr" required />
+        </label>
+        <label class="field">
+          <span>بازنشانی حجم</span>
+          <select name="mode">
+            <option value="no_reset">بدون بازنشانی</option>
+            <option value="monthly">ماهانه</option>
+            <option value="weekly">هفتگی</option>
+            <option value="daily">روزانه</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>شناسهٔ تلگرام <em>(اختیاری)</em></span>
+          <input name="telegram_id" inputmode="numeric" dir="ltr" />
+        </label>
+        <label class="field span-2">
+          <span>یادداشت <em>(اختیاری)</em></span>
+          <textarea name="comment" rows="2" maxlength="1000"></textarea>
+        </label>
+        <div class="presets span-2" id="presets">
+          <span>پیش‌تنظیم:</span>
+          <button type="button" data-gb="10" data-days="30">۱۰ گیگ / ۳۰ روز</button>
+          <button type="button" data-gb="30" data-days="30">۳۰ گیگ / ۳۰ روز</button>
+          <button type="button" data-gb="50" data-days="30">۵۰ گیگ / ۳۰ روز</button>
+          <button type="button" data-gb="100" data-days="90">۱۰۰ گیگ / ۹۰ روز</button>
+        </div>
+        <label class="toggle span-2">
+          <input name="enable" type="checkbox" checked />
+          <span class="track"><span class="thumb"></span></span>
+          <span>کاربر فعال باشد</span>
+        </label>
+        <p id="user-form-error" class="form-error span-2" role="alert"></p>
+      </div>
+      <footer class="dialog-foot">
+        <button type="button" class="btn btn-ghost" data-close>انصراف</button>
+        <button type="submit" class="btn btn-primary" id="user-submit">ذخیره</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Confirm -->
+  <dialog id="confirm-dialog" class="dialog dialog-sm">
+    <form method="dialog">
+      <div class="dialog-body single">
+        <h3 id="confirm-title"></h3>
+        <p id="confirm-text"></p>
+      </div>
+      <footer class="dialog-foot">
+        <button value="cancel" class="btn btn-ghost">انصراف</button>
+        <button value="ok" class="btn btn-danger" id="confirm-ok">تأیید</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
